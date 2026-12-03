@@ -555,7 +555,14 @@ export default function Acervo() {
         </div>
       </div>
 
-      {obra && !usuario?.comercial && <QuadroConflitos obraId={obra.id} />}
+      {/* Quadro de conflitos só para quem é do ramo: administrador, coordenador
+          e o engenheiro responsável da obra. Para a equipe leiga da obra ele
+          confundia mais do que ajudava (TREELE, 03/12/2026). */}
+      {obra &&
+        !usuario?.comercial &&
+        (usuario?.admin || obra.papel === "coordenador" || (!!usuario && obra.responsavel?.id === usuario.id)) && (
+          <QuadroConflitos obraId={obra.id} />
+        )}
 
       {erro && <Aviso tom="erro">{erro}</Aviso>}
 
