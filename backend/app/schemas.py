@@ -159,7 +159,7 @@ class ObraCriar(BaseModel):
 
 
 class ObraAtualizar(BaseModel):
-    nome: str | None = None
+    nome: str | None = Field(default=None, max_length=200)
     cliente: str | None = None
     endereco: str | None = Field(default=None, max_length=300)
     ativa: bool | None = None

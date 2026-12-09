@@ -73,6 +73,7 @@ export default function Configuracoes() {
         </div>
       </div>
 
+      <NomeDaObra obra={obra} aoSalvar={recarregarObras} />
       <Endereco obra={obra} aoSalvar={recarregarObras} />
       <Logo obra={obra} aoSalvar={recarregarObras} />
       <Identidade obra={obra} aoSalvar={recarregarObras} />
@@ -93,6 +94,59 @@ export default function Configuracoes() {
         aoSalvar={recarregarObras}
       />
     </>
+  );
+}
+
+/* ---------------------------------------------------------------------- nome */
+
+/** Nome da obra (TREELE, 09/12/2026). O código fica: ele está no nome de
+ *  todos os arquivos da obra (SER-HID-PE-…). */
+function NomeDaObra({ obra, aoSalvar }: { obra: Obra; aoSalvar: () => Promise<void> }) {
+  const [texto, setTexto] = useState(obra.nome);
+  const [erro, setErro] = useState<ErroApi | null>(null);
+  const [ok, setOk] = useState(false);
+  const [salvando, setSalvando] = useState(false);
+
+  async function salvar(e: FormEvent) {
+    e.preventDefault();
+    setErro(null);
+    setOk(false);
+    setSalvando(true);
+    try {
+      await api.patch(`/obras/${obra.id}`, { nome: texto.trim() });
+      await aoSalvar();
+      setOk(true);
+    } catch (ex) {
+      setErro(ex instanceof ErroApi ? ex : new ErroApi(0, "Não foi possível salvar o nome."));
+    } finally {
+      setSalvando(false);
+    }
+  }
+
+  return (
+    <div className="folha">
+      <div className="folha-titulo">
+        <strong>Nome da obra</strong>
+        <span className="silencioso" style={{ fontSize: 12 }}>
+          O código <span className="mono">{obra.codigo}</span> não muda: ele está no nome dos arquivos
+        </span>
+      </div>
+      <form className="folha-corpo" onSubmit={salvar}>
+        {erro && <Aviso tom="erro" titulo={erro.message} itens={erro.erros} />}
+        {ok && <Aviso tom="ok">Nome salvo.</Aviso>}
+        <div className="filtros">
+          <label className="campo" style={{ flex: "1 1 420px" }}>
+            <span className="rotulo">Nome</span>
+            <input value={texto} onChange={(e) => setTexto(e.target.value)} maxLength={200} required />
+          </label>
+          <div>
+            <button className="botao" disabled={salvando || !texto.trim() || texto.trim() === obra.nome}>
+              {salvando ? "Salvando…" : "Salvar nome"}
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
   );
 }
 

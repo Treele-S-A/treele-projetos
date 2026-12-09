@@ -141,6 +141,10 @@ def atualizar(
 ):
     ctx.exigir_admin()
     if dados.nome is not None:
+        # O nome muda (TREELE, 09/12/2026); o código, não: ele está no nome de
+        # todos os arquivos da obra.
+        if not dados.nome.strip():
+            raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, "Escreva o nome da obra.")
         ctx.obra.nome = dados.nome.strip()
     if dados.cliente is not None:
         ctx.obra.cliente = dados.cliente
