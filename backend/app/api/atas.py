@@ -6,7 +6,8 @@
 - ``GET /atas`` e ``GET /atas/{id}``: a lista (menu lateral) e a ata.
 """
 
-from datetime import datetime
+from datetime import datetime, timezone
+from urllib.parse import quote
 
 from fastapi import APIRouter, Depends, HTTPException, Request, Response, status
 from pydantic import BaseModel, Field
@@ -17,11 +18,11 @@ from ..db import get_db
 from ..deps import usuario_atual
 from ..enums import StatusRevisao
 from ..config import settings
-from ..models import AtaAnalise, AtaAnaliseRevisao, Arquivo, Obra, Revisao, Usuario
+from ..models import AtaAnalise, AtaAnaliseRevisao, Arquivo, Disciplina, Obra, Revisao, Usuario
 from ..schemas import Pagina
 from ..services import ata_pdf
 from ..services import atas as servico
-from ..services import auditoria, conflitos_correcao
+from ..services import auditoria, conflitos_correcao, tempo
 from .revisoes import _carregar
 
 router = APIRouter(prefix="/atas", tags=["atas de análise crítica"])
@@ -325,6 +326,78 @@ def listar(
     ).all()
     return Pagina[AtaLinha](
         itens=[AtaLinha(**_linha(a)) for a in atas], total=total, pagina=pagina, por_pagina=por_pagina
+    )
+
+
+# ------------------------------------------------- requisitos por disciplina
+
+
+class DisciplinaComRequisitos(BaseModel):
+    codigo: str
+    nome: str
+    blocos: list[str]
+    itens: int
+
+
+def _disciplinas_com_requisitos(db: Session) -> list[DisciplinaComRequisitos]:
+    """As disciplinas que têm bloco próprio na planilha PRO-FL-005; as demais
+    ficam só com a representação gráfica."""
+    nomes = {d.codigo: d.nome for d in db.scalars(select(Disciplina))}
+    c = servico.checklist()
+    saida = []
+    for codigo, blocos in c["disciplinas"].items():
+        itens = sum(len(c["blocos"][b]["itens"]) for b in blocos)
+        saida.append(DisciplinaComRequisitos(
+            codigo=codigo, nome=nomes.get(codigo, codigo),
+            blocos=[c["blocos"][b]["nome"] for b in blocos], itens=itens + len(c["rgf"]),
+        ))
+    return sorted(saida, key=lambda d: d.codigo)
+
+
+@router.get("/requisitos", response_model=list[DisciplinaComRequisitos])
+def requisitos_disciplinas(usuario: Usuario = Depends(usuario_atual), db: Session = Depends(get_db)):
+    """As disciplinas que dá para exportar (TREELE, 09/12/2026)."""
+    return _disciplinas_com_requisitos(db)
+
+
+@router.get("/requisitos/pdf")
+def requisitos_pdf(
+    disciplinas: str,
+    usuario: Usuario = Depends(usuario_atual),
+    db: Session = Depends(get_db),
+):
+    """Os requisitos do PRO-FL-005 das disciplinas pedidas (ex.: HID,ELE), em
+    PDF, para anexar ao contrato do projetista externo."""
+    validas = {d.codigo: d for d in _disciplinas_com_requisitos(db)}
+    pedidas = [x.strip().upper() for x in disciplinas.split(",") if x.strip()]
+    pedidas = list(dict.fromkeys(pedidas))
+    fora = [x for x in pedidas if x not in validas]
+    if not pedidas or fora:
+        raise HTTPException(
+            status.HTTP_422_UNPROCESSABLE_ENTITY,
+            "Escolha ao menos uma disciplina com requisitos na planilha"
+            + (f" ({', '.join(fora)} não tem)." if fora else "."),
+        )
+    c = servico.checklist()
+    dados = []
+    for codigo in pedidas:
+        form = servico.formulario_da_disciplina(codigo)
+        blocos = []
+        for nome_bloco in validas[codigo].blocos:
+            grupos = [
+                {"titulo": g["titulo"].split(" · ", 1)[-1], "itens": g["itens"]}
+                for g in form["grupos"][1:]
+                if g["titulo"] == nome_bloco or g["titulo"].startswith(f"{nome_bloco} · ") or len(validas[codigo].blocos) == 1
+            ]
+            blocos.append({"nome": nome_bloco, "grupos": grupos})
+        dados.append({"codigo": codigo, "nome": validas[codigo].nome, "rgf": c["rgf"], "blocos": blocos})
+    formulario = f"{c['formulario']} rev. {c['revisao']}"
+    conteudo = ata_pdf.requisitos(dados, formulario, tempo.data_br(datetime.now(timezone.utc)))
+    nome = f"Requisitos de projeto - {'-'.join(pedidas)}.pdf"
+    return Response(
+        conteudo,
+        media_type="application/pdf",
+        headers={"Content-Disposition": f"attachment; filename*=UTF-8''{quote(nome)}"},
     )
 
 

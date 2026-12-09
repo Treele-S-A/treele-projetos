@@ -285,3 +285,87 @@ def gerar(dados: dict) -> bytes:
     )
     doc.build(historia, onFirstPage=pagina, onLaterPages=pagina)
     return saida.getvalue()
+
+
+def requisitos(disciplinas: list[dict], formulario: str, data: str) -> bytes:
+    """Os requisitos do PRO-FL-005 das disciplinas escolhidas (TREELE,
+    09/12/2026), para anexar ao contrato do projetista externo: o que a
+    Treèle confere na análise crítica antes de liberar o projeto para obra.
+
+    `disciplinas`: [{"codigo", "nome", "blocos": [{"nome", "grupos": [{"titulo",
+    "itens"}]}]}]. A representação gráfica, que vale para todas, sai uma vez,
+    no começo."""
+    titulo = "REQUISITOS DE PROJETO"
+    codigos = ", ".join(d["codigo"] for d in disciplinas)
+
+    def pagina(canvas, doc):
+        canvas.saveState()
+        topo = A4[1] - 12 * mm
+        canvas.drawImage(str(LOGO), MARGEM, topo - 13 * mm, width=33 * mm, height=15.5 * mm,
+                         preserveAspectRatio=True, mask="auto")
+        canvas.setFillColor(PETROLEO)
+        canvas.setFont("Helvetica-Bold", 12.5)
+        canvas.drawCentredString(A4[0] / 2 + 6 * mm, topo - 11 * mm, titulo)
+        canvas.setFont("Helvetica-Bold", 8.5)
+        canvas.drawRightString(A4[0] - MARGEM, topo - 1 * mm, formulario.split(" rev.")[0])
+        canvas.drawRightString(A4[0] - MARGEM, topo - 4.8 * mm, "DATA:")
+        canvas.setFont("Helvetica", 8.5)
+        canvas.drawRightString(A4[0] - MARGEM, topo - 8.6 * mm, data)
+        canvas.setFillColor(TEXTO)
+        canvas.setFont("Helvetica-Bold", 7.5)
+        canvas.drawRightString(A4[0] - MARGEM - 4 * mm, 13 * mm, str(doc.page))
+        canvas.setFillColor(PETROLEO)
+        canvas.rect(0, 0, A4[0], 7 * mm, stroke=0, fill=1)
+        canvas.restoreState()
+
+    historia: list = []
+    nomes = "; ".join(f"{d['codigo']} – {d['nome']}" for d in disciplinas)
+    historia.append(_faixa_tabela("Objetivo"))
+    historia.append(_caixa_texto([
+        Paragraph(
+            "Este documento reúne os itens que a Treèle confere na <b>análise crítica de projeto</b> "
+            f"({escape(formulario)}) antes de liberar cada revisão para obra. O projeto entregue deve "
+            "atender a todos os itens aplicáveis; revisão com item não conforme não é liberada e volta "
+            "ao projetista para correção.",
+            _base,
+        ),
+        _p(f"Disciplinas: {nomes}.", _pequeno),
+    ], 10))
+
+    def secao(nome: str, grupos: list[dict]) -> None:
+        historia.append(_faixa_tabela(nome, espacada=False))
+        linhas, estilo = [], [
+            ("BOX", (0, 0), (-1, -1), 0.6, TRACO),
+            ("VALIGN", (0, 0), (-1, -1), "TOP"),
+            ("TOPPADDING", (0, 0), (-1, -1), 2),
+            ("BOTTOMPADDING", (0, 0), (-1, -1), 2),
+        ]
+        for g in grupos:
+            if len(grupos) > 1 or g["titulo"] != nome:
+                linhas.append([_p(g["titulo"], _grupo), ""])
+                n = len(linhas) - 1
+                estilo += [("SPAN", (0, n), (-1, n)), ("TOPPADDING", (0, n), (-1, n), 6)]
+            for item in g["itens"]:
+                linhas.append([_p(item["item"], _pequeno), Paragraph(escape(item["texto"]).replace("\n", "<br/>"), _base)])
+        tabela = Table(linhas, colWidths=[12 * mm, LARGURA - 12 * mm], repeatRows=0)
+        tabela.setStyle(TableStyle(estilo))
+        historia.append(tabela)
+
+    rgf = disciplinas[0]["rgf"] if disciplinas else []
+    secao("Representação gráfica (todas as disciplinas)", [{"titulo": "Representação gráfica", "itens": rgf}])
+    vistos: set[str] = set()
+    for d in disciplinas:
+        for bloco in d["blocos"]:
+            if bloco["nome"] in vistos:
+                continue
+            vistos.add(bloco["nome"])
+            secao(f"{d['codigo']} – {bloco['nome']}", bloco["grupos"])
+
+    saida = BytesIO()
+    doc = SimpleDocTemplate(
+        saida, pagesize=A4, leftMargin=MARGEM, rightMargin=MARGEM, topMargin=34 * mm, bottomMargin=20 * mm,
+        title=f"Requisitos de projeto – {codigos}", author="Treèle Construtora",
+        subject=f"{formulario} · {codigos}",
+    )
+    doc.build(historia, onFirstPage=pagina, onLaterPages=pagina)
+    return saida.getvalue()

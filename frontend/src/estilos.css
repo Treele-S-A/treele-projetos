@@ -3596,3 +3596,8 @@ table.tabela {
 .disciplina-amp .tabela th:nth-child(1) { width: 22%; }
 .disciplina-amp .tabela th:nth-child(3) { width: 17%; }
 .disciplina-amp .tabela th:nth-child(4) { width: 36%; }
+
+/* Exportar requisitos do PRO-FL-005 (09/12/2026). */
+.modal-requisitos { width: min(560px, 100%); }
+.lista-requisitos { list-style: none; margin: 12px 0 0; padding: 0; }
+.lista-requisitos li + li { margin-top: 6px; }

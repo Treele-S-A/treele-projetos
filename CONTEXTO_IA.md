@@ -7,6 +7,8 @@ Documentos: **`README.md`** (rodar local, fases), `docs/roteiro.md` (fases segui
 
 ## Onde paramos
 
+- **09/12/2026, exportar requisitos do PRO-FL-005:** botão "Exportar requisitos" na tela de atas de análise crítica; escolhe uma ou mais disciplinas (as com bloco próprio na planilha) e baixa um PDF com os itens, para anexar ao contrato do projetista externo. `ata_pdf.requisitos`, rotas `/atas/requisitos` e `/atas/requisitos/pdf`, `tests/test_requisitos.py`. Sem migração.
+
 - **03/12/2026, quadro de conflitos do Acervo só para quem é do ramo:** aparece para administrador, coordenador e o engenheiro responsável da obra; a equipe de obra, o projetista e o comercial não veem mais (pedido da chefia: "quem é leigo vai dar ruim"). O painel de conflitos do 3D não mudou.
 
 - **26/11/2026, manter conectado na Microsoft:** a caixa "Manter conectado por 30 dias" passou a valer também no botão "Entrar com Microsoft Entra ID" (antes a sessão era sempre de 12 h): a tela manda `?manter=1` para `/auth/microsoft/start`, que guarda no cookie assinado do login, e o retorno cria o token longo. `tests/test_entrar_microsoft.py` simula a Microsoft.
@@ -136,4 +138,5 @@ Uma linha por trabalho, a mais recente no fim: `AAAA-MM-DD · pessoa · IA usada
 - 2026-11-25 · Vinícius · Claude · atas de mudança de projeto no módulo Qualidade · b5b1e73
 - 2026-11-25 · Vinícius · Claude · chat: link dentro de negrito volta a ser clicável (avaliação 👎 de 12/11) · df74dfc
 - 2026-11-26 · Vinícius · Claude · manter conectado por 30 dias também na entrada pela Microsoft · d8a5e5a
-- 2026-12-03 · Vinícius · Claude · quadro de conflitos do Acervo só para administrador, coordenador e engenheiro responsável · (este commit)
+- 2026-12-03 · Vinícius · Claude · quadro de conflitos do Acervo só para administrador, coordenador e engenheiro responsável · 4dc7954
+- 2026-12-09 · Vinícius · Claude · exportar requisitos do PRO-FL-005 por disciplina em PDF, para contrato de projetista · (este commit)

@@ -132,6 +132,17 @@ Código: `services/conflitos_correcao.py` (validação e quadro), tabelas
 `modelo3d/PainelConflitos.tsx`, `paginas/Modelo3D.tsx` (PainelVista) e
 `ConflitosDaAta.tsx`. Testes: `tests/test_conflitos_na_ata.py`.
 
+## Exportar requisitos para o contrato (09/12/2026)
+
+Na tela **Atas de análise crítica**, **Exportar requisitos** abre a lista das
+disciplinas que têm bloco próprio na planilha (ARQ, CTL, ELE, EST, FUN, HID,
+TOP). Marca-se uma ou mais e sai um PDF, no visual da ata, com os itens do
+PRO-FL-005 delas: a representação gráfica uma vez no começo e depois o bloco
+de cada disciplina. Serve para anexar ao contrato do projetista externo. As
+demais disciplinas só têm a representação gráfica e não aparecem na lista.
+Rotas: `GET /atas/requisitos` e `GET /atas/requisitos/pdf?disciplinas=HID,ELE`
+(`ata_pdf.requisitos`). Teste: `tests/test_requisitos.py`.
+
 ## Código
 
 - Itens: `backend/app/services/checklist_pro_fl_005.json`, gerado da planilha
