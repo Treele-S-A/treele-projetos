@@ -7,6 +7,8 @@ Documentos: **`README.md`** (rodar local, fases), `docs/roteiro.md` (fases segui
 
 ## Onde paramos
 
+- **10/12/2026, logo da obra sem fundo:** ao enviar o logo, o navegador retira o fundo claro e liso (branco, quase branco, creme, cinza claro) antes de cortar as margens; a saída é sempre PNG transparente. Sem isso sobrava um retângulo no quadrinho do logo e a estampa do cartão virava um bloco (caso do VTR). Fundo escuro, colorido ou foto fica como veio; logo todo branco é recusado com explicação. `frontend/src/imagem.ts`. Logo enviado antes não é refeito: precisa subir de novo.
+
 - **09/12/2026, nome da obra editável:** seção "Nome da obra" no topo das Configurações da obra (administrador). O código não muda, porque está no nome dos arquivos. Nome vazio ou com mais de 200 caracteres é recusado. `tests/test_nome_obra.py`. Sem migração.
 
 - **09/12/2026, exportar requisitos do PRO-FL-005:** botão "Exportar requisitos" na tela de atas de análise crítica; escolhe uma ou mais disciplinas (as com bloco próprio na planilha) e baixa um PDF com os itens, para anexar ao contrato do projetista externo. `ata_pdf.requisitos`, rotas `/atas/requisitos` e `/atas/requisitos/pdf`, `tests/test_requisitos.py`. Sem migração.
@@ -142,4 +144,5 @@ Uma linha por trabalho, a mais recente no fim: `AAAA-MM-DD · pessoa · IA usada
 - 2026-11-26 · Vinícius · Claude · manter conectado por 30 dias também na entrada pela Microsoft · d8a5e5a
 - 2026-12-03 · Vinícius · Claude · quadro de conflitos do Acervo só para administrador, coordenador e engenheiro responsável · 4dc7954
 - 2026-12-09 · Vinícius · Claude · exportar requisitos do PRO-FL-005 por disciplina em PDF, para contrato de projetista · dc427b8
-- 2026-12-09 · Vinícius · Claude · nome da obra editável nas configurações · (este commit)
+- 2026-12-09 · Vinícius · Claude · nome da obra editável nas configurações · 6064f4a
+- 2026-12-10 · Vinícius · Claude · logo da obra: fundo claro retirado no envio · (este commit)

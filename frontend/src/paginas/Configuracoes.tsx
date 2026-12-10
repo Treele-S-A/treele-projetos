@@ -277,9 +277,9 @@ function Logo({ obra, aoSalvar }: { obra: Obra; aoSalvar: () => Promise<void> })
           </div>
           <div>
             <p className="silencioso" style={{ marginTop: 0 }}>
-              PNG, JPG ou WebP. Prefira a versão colorida e com fundo transparente — a
-              versão branca some sobre o fundo claro. A imagem é reduzida e as margens
-              vazias são cortadas antes de enviar.
+              PNG, JPG ou WebP, na versão colorida. O fundo branco ou claro é retirado e as
+              margens vazias são cortadas automaticamente. Fundo escuro ou colorido fica como
+              está no arquivo.
             </p>
             <div className="linha">
               <button
