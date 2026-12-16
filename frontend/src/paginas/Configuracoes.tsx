@@ -75,6 +75,7 @@ export default function Configuracoes() {
 
       <NomeDaObra obra={obra} aoSalvar={recarregarObras} />
       <Endereco obra={obra} aoSalvar={recarregarObras} />
+      <LocalizacaoDaObra obra={obra} aoSalvar={recarregarObras} />
       <Logo obra={obra} aoSalvar={recarregarObras} />
       <Identidade obra={obra} aoSalvar={recarregarObras} />
       <Responsavel obra={obra} aoSalvar={recarregarObras} versaoEquipe={versaoEquipe} />
@@ -145,6 +146,80 @@ function NomeDaObra({ obra, aoSalvar }: { obra: Obra; aoSalvar: () => Promise<vo
             </button>
           </div>
         </div>
+      </form>
+    </div>
+  );
+}
+
+/* --------------------------------------------------------------- localização */
+
+/** Onde fica a obra (TREELE, 16/12/2026): o projeto aberto pelo QR Code a mais
+ *  de 2 km daqui avisa os coordenadores. Cola-se o par que o Google Maps copia. */
+function LocalizacaoDaObra({ obra, aoSalvar }: { obra: Obra; aoSalvar: () => Promise<void> }) {
+  const atual = obra.latitude != null && obra.longitude != null ? `${obra.latitude}, ${obra.longitude}` : "";
+  const [texto, setTexto] = useState(atual);
+  const [erro, setErro] = useState<ErroApi | null>(null);
+  const [ok, setOk] = useState(false);
+  const [salvando, setSalvando] = useState(false);
+
+  async function salvar(e: FormEvent) {
+    e.preventDefault();
+    setErro(null);
+    setOk(false);
+    setSalvando(true);
+    try {
+      await api.patch(`/obras/${obra.id}`, { localizacao: texto.trim() });
+      await aoSalvar();
+      setOk(true);
+    } catch (ex) {
+      setErro(ex instanceof ErroApi ? ex : new ErroApi(0, "Não foi possível salvar a localização."));
+    } finally {
+      setSalvando(false);
+    }
+  }
+
+  return (
+    <div className="folha">
+      <div className="folha-titulo">
+        <strong>Localização da obra</strong>
+        <span className="silencioso" style={{ fontSize: 12 }}>
+          QR Code aberto a mais de 2 km daqui avisa os coordenadores
+        </span>
+      </div>
+      <form className="folha-corpo" onSubmit={salvar}>
+        {erro && <Aviso tom="erro" titulo={erro.message} itens={erro.erros} />}
+        {ok && <Aviso tom="ok">Localização salva.</Aviso>}
+        {!atual && !ok && (
+          <Aviso tom="atencao">Sem localização, os acessos pelo QR Code ficam registrados, mas sem a distância e sem aviso.</Aviso>
+        )}
+        <div className="filtros">
+          <label className="campo" style={{ flex: "1 1 420px" }}>
+            <span className="rotulo">Latitude, longitude</span>
+            <input
+              value={texto}
+              onChange={(e) => setTexto(e.target.value)}
+              placeholder="-25.5012, -49.2908"
+              maxLength={80}
+            />
+          </label>
+          <div>
+            <button className="botao" disabled={salvando || texto.trim() === atual}>
+              {salvando ? "Salvando…" : "Salvar localização"}
+            </button>
+          </div>
+        </div>
+        <p className="silencioso" style={{ fontSize: 12, margin: "6px 0 0" }}>
+          No Google Maps, clique com o botão direito no meio da obra e clique nos números que aparecem no topo do menu:
+          eles são copiados. Cole aqui.
+          {atual && (
+            <>
+              {" "}
+              <a href={`https://www.google.com/maps?q=${atual.replace(/\s/g, "")}`} target="_blank" rel="noreferrer noopener">
+                Conferir no mapa
+              </a>
+            </>
+          )}
+        </p>
       </form>
     </div>
   );

@@ -133,6 +133,27 @@ def detalhe(ctx: ContextoObra = Depends(contexto_obra)):
     return saida
 
 
+def _coordenadas(texto: str) -> tuple[float | None, float | None]:
+    """ "-25.5012, -49.2908" (o que o Google Maps copia) → (lat, lon); vazio
+    limpa. Aceita vírgula decimal quando os dois vêm separados por ";"."""
+    texto = texto.strip()
+    if not texto:
+        return None, None
+    partes = texto.split(";") if ";" in texto else texto.split(",")
+    try:
+        if len(partes) != 2:
+            raise ValueError
+        lat, lon = (float(p.strip().replace(",", ".")) for p in partes)
+    except ValueError:
+        raise HTTPException(
+            status.HTTP_422_UNPROCESSABLE_ENTITY,
+            "Cole a localização como o Google Maps copia: latitude, longitude (ex.: -25.5012, -49.2908).",
+        ) from None
+    if not (-90 <= lat <= 90 and -180 <= lon <= 180):
+        raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, "Latitude ou longitude fora do mapa.")
+    return lat, lon
+
+
 @router.patch("/{obra_id}", response_model=ObraOut)
 def atualizar(
     dados: ObraAtualizar,
@@ -156,6 +177,8 @@ def atualizar(
         ctx.obra.regra_companheiro = dados.regra_companheiro
     if dados.cor is not None:
         ctx.obra.cor = dados.cor.lower() or None
+    if dados.localizacao is not None:
+        ctx.obra.latitude, ctx.obra.longitude = _coordenadas(dados.localizacao)
     if dados.responsavel_id is not None:
         if dados.responsavel_id == 0:
             ctx.obra.responsavel_id = None

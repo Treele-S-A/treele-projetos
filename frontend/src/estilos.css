@@ -3601,3 +3601,34 @@ table.tabela {
 .modal-requisitos { width: min(560px, 100%); }
 .lista-requisitos { list-style: none; margin: 12px 0 0; padding: 0; }
 .lista-requisitos li + li { margin-top: 6px; }
+
+/* QR Code da obra (16/12/2026). */
+.situacao-qr { font-size: 12px; font-weight: 600; }
+.situacao-qr.fora { color: #a23d27; }
+.situacao-qr.dentro { color: #3d6b12; }
+.situacao-qr.imprecisa, .situacao-qr.sem_obra { color: var(--tinta-2); }
+
+/* O leitor público do projeto: pensado para celular. */
+.leitor-qr { min-height: 100vh; background: #eef2f3; color: #1d2b30; font-family: var(--fonte-ui); padding-bottom: 24px; }
+.leitor-qr-topo { display: flex; align-items: center; gap: 10px; padding: 10px 14px; background: var(--petroleo); color: #fff; }
+.leitor-qr-topo img { width: 30px; height: 30px; }
+.leitor-qr-topo span { display: flex; flex-direction: column; line-height: 1.15; }
+.leitor-qr-topo small { opacity: 0.75; font-size: 11.5px; }
+.leitor-qr-projeto { display: flex; flex-direction: column; gap: 2px; padding: 12px 14px; background: #fff; border-bottom: 1px solid #d5dde0; }
+.leitor-qr-projeto strong { font-size: 17px; word-break: break-all; }
+.leitor-qr-projeto small { color: #5b6b70; }
+.leitor-qr-obra { font-size: 11.5px; font-weight: 700; letter-spacing: 0.04em; color: var(--petroleo); text-transform: uppercase; }
+.leitor-qr-vigente { align-self: flex-start; margin-top: 6px; padding: 3px 10px; border-radius: 999px; background: #eff6e2; color: #3d6b12; font-size: 12.5px; font-weight: 600; }
+.leitor-qr-cartao { margin: 16px 14px; padding: 16px; border-radius: 14px; background: #fff; box-shadow: 0 6px 18px -12px rgba(0, 48, 63, 0.5); font-size: 15px; line-height: 1.45; }
+.leitor-qr-cartao.erro { border-left: 4px solid #a23d27; }
+.leitor-qr-cartao ol { padding-left: 20px; margin: 8px 0 12px; }
+.leitor-qr-cartao li + li { margin-top: 6px; }
+.leitor-qr-botao { width: 100%; margin-top: 8px; padding: 14px; border: 0; border-radius: 12px; background: var(--petroleo); color: #fff; font: inherit; font-weight: 700; font-size: 16px; }
+.leitor-qr-espera { margin: 24px 14px; text-align: center; color: #5b6b70; }
+.leitor-qr-zoom { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: center; gap: 14px; padding: 8px; background: rgba(238, 242, 243, 0.95); }
+.leitor-qr-zoom button { width: 44px; height: 44px; border: 1px solid #c9d1d4; border-radius: 50%; background: #fff; font-size: 22px; line-height: 1; color: var(--petroleo); }
+.leitor-qr-zoom button:disabled { opacity: 0.4; }
+.leitor-qr-zoom span { min-width: 52px; text-align: center; font-weight: 600; }
+.leitor-qr-paginas { overflow: auto; padding: 0 0 8px; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.leitor-qr-pagina { display: block; margin: 0 auto 10px; background: #fff; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15); pointer-events: none; }
+.leitor-qr-rodape { margin: 4px 14px 0; font-size: 11.5px; color: #5b6b70; text-align: center; }

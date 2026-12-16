@@ -323,6 +323,14 @@ vez que alguém entrou no sistema, com horário, forma de entrada e dispositivo
 - Os registros são eventos da trilha de auditoria (`login` e `acesso`, sem obra)
   e não são apagados.
 
+## QR Code do projeto na obra (16/12/2026)
+
+- Baixar a folha com o QR: equipe de obra, coordenador e administrador.
+- Ver o registro de acessos e cancelar o QR: coordenador e administrador.
+- Quem escaneia vê, **sem login**, só a revisão liberada vigente daquele
+  documento, depois de permitir a localização. Detalhes em
+  `docs/qr-code-obra.md`.
+
 ## Primeiro acesso
 
 O primeiro administrador é criado na primeira inicialização do sistema. A senha

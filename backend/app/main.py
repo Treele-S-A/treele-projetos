@@ -28,6 +28,7 @@ from .api import (
     eventos,
     notificacoes,
     obras,
+    qr,
     revisoes,
     solicitacoes,
     storage_local,
@@ -118,6 +119,7 @@ for modulo in (
     atas_mudanca,
     fornecedores,
     cronograma,
+    qr,
     acesso,
     storage_local,
 ):

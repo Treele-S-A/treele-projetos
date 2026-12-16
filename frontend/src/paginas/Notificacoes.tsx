@@ -33,6 +33,7 @@ export default function Notificacoes() {
       setLista((l) => l?.map((x) => (x.id === n.id ? { ...x, lida: true } : x)) ?? l);
     }
     if (n.tipo === "solicitacao_acesso") navegar("/solicitacoes-acesso");
+    else if (n.tipo === "acesso_qr_distante" && n.documento_id) navegar(`/documentos/${n.documento_id}#acessos-qr`);
     else if (n.documento_id) navegar(`/documentos/${n.documento_id}`);
   }
 

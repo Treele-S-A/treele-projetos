@@ -11,11 +11,12 @@ import {
 import { Aviso, CampoCarimbo, Carregando, Selo } from "../componentes";
 import { HistoricoRevisoes, baixarArquivo } from "../Revisoes";
 import { MarcaSolicitada, SolicitacoesDoDocumento } from "../Solicitacoes";
+import QrDaObra from "../QrDaObra";
 import { useSessao } from "../sessao";
 
 export default function Documento() {
   const { documentoId } = useParams();
-  const { obras } = useSessao();
+  const { obras, usuario } = useSessao();
 
   const [doc, setDoc] = useState<DocumentoDetalhe | null>(null);
   const [carregando, setCarregando] = useState(true);
@@ -193,6 +194,15 @@ export default function Documento() {
           />
         </div>
       </div>
+
+      {(usuario?.admin || obra?.papel === "obra" || obra?.papel === "coordenador") &&
+        doc.revisoes.some((r) => r.status === "liberado_para_obra") && (
+          <QrDaObra
+            documentoId={doc.id}
+            codigo={doc.codigo}
+            coordenador={!!usuario?.admin || obra?.papel === "coordenador"}
+          />
+        )}
 
       <SolicitacoesDoDocumento
         documentoId={doc.id}

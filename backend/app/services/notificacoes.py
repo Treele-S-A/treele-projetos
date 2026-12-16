@@ -52,6 +52,11 @@ def _membros(db: Session, obra_id: int, papel: PapelObra) -> list[Usuario]:
     return membros
 
 
+def coordenadores(db: Session, obra_id: int) -> list[Usuario]:
+    """Os coordenadores da obra, para avisos sem autor (acesso pelo QR)."""
+    return [u for u in _membros(db, obra_id, PapelObra.coordenador) if not u.comercial]
+
+
 def projetista_da_ultima(db: Session, documento: Documento) -> list[Usuario]:
     """Quem subiu a última revisão do documento, se tiver papel de projetista.
 

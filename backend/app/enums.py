@@ -84,6 +84,9 @@ class TipoNotificacao(str, enum.Enum):
     revisao_reprovada = "revisao_reprovada"
     # Pedido de acesso de alguém de fora da Treèle: os administradores.
     solicitacao_acesso = "solicitacao_acesso"
+    # Projeto aberto pelo QR Code a mais de 2 km da obra: os coordenadores.
+    # Só no sistema, sem e-mail (TREELE, 16/12/2026).
+    acesso_qr_distante = "acesso_qr_distante"
 
 
 class PapelObra(str, enum.Enum):

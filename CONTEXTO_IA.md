@@ -7,6 +7,8 @@ Documentos: **`README.md`** (rodar local, fases), `docs/roteiro.md` (fases segui
 
 ## Onde paramos
 
+- **16/12/2026, QR Code do projeto na obra:** na página do documento, a equipe de obra e os coordenadores baixam uma folha A4 com o QR do projeto; quem escaneia vê sem login a revisão liberada vigente (link fixo `/q/<código>`), num leitor pdf.js sem botão de baixar, com marca d'água do acesso, e só depois de permitir a localização. Registro de acessos (12 meses) com distância até a obra; fora de 2 km avisa os coordenadores no sininho, sem e-mail, uma vez por QR por dia. Coordenador cancela o QR. Localização da obra nas configurações. `docs/qr-code-obra.md`, `api/qr.py`, `tests/test_qr.py`. Migração `c4e6a8b0d2f3`. Dependência nova: `pdfjs-dist` 4.10.38.
+
 - **10/12/2026, logo da obra sem fundo:** ao enviar o logo, o navegador retira o fundo claro e liso (branco, quase branco, creme, cinza claro) antes de cortar as margens; a saída é sempre PNG transparente. Sem isso sobrava um retângulo no quadrinho do logo e a estampa do cartão virava um bloco (caso do VTR). Fundo escuro, colorido ou foto fica como veio; logo todo branco é recusado com explicação. `frontend/src/imagem.ts`. Logo enviado antes não é refeito: precisa subir de novo.
 
 - **09/12/2026, nome da obra editável:** seção "Nome da obra" no topo das Configurações da obra (administrador). O código não muda, porque está no nome dos arquivos. Nome vazio ou com mais de 200 caracteres é recusado. `tests/test_nome_obra.py`. Sem migração.
@@ -145,4 +147,5 @@ Uma linha por trabalho, a mais recente no fim: `AAAA-MM-DD · pessoa · IA usada
 - 2026-12-03 · Vinícius · Claude · quadro de conflitos do Acervo só para administrador, coordenador e engenheiro responsável · 4dc7954
 - 2026-12-09 · Vinícius · Claude · exportar requisitos do PRO-FL-005 por disciplina em PDF, para contrato de projetista · dc427b8
 - 2026-12-09 · Vinícius · Claude · nome da obra editável nas configurações · 6064f4a
-- 2026-12-10 · Vinícius · Claude · logo da obra: fundo claro retirado no envio · (este commit)
+- 2026-12-10 · Vinícius · Claude · logo da obra: fundo claro retirado no envio · eec14cf
+- 2026-12-16 · Vinícius · Claude · QR Code do projeto na obra, com leitor sem login, localização e aviso fora de 2 km · (este commit)

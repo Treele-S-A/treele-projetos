@@ -159,9 +159,9 @@ class ArmazenamentoLocal:
     def url_download(self, chave: str, nome_arquivo: str) -> str:
         return self._url(chave, "get", {"nome": nome_arquivo})
 
-    def url_visualizar(self, chave: str, nome_arquivo: str) -> str:
+    def url_visualizar(self, chave: str, nome_arquivo: str, expira: int | None = None) -> str:
         # Como na imagem: o tipo não vai na URL, o endpoint confere os bytes.
-        return self._url(chave, "pdf", {"nome": nome_arquivo})
+        return self._url(chave, "pdf", {"nome": nome_arquivo}, expira=expira)
 
     def url_anexo(self, chave: str, nome_arquivo: str, tipo: str) -> str:
         # Foto ou PDF; o endpoint descobre qual pelos bytes.
@@ -308,7 +308,7 @@ class ArmazenamentoS3:
             ExpiresIn=settings.url_expira_segundos,
         )
 
-    def url_visualizar(self, chave: str, nome_arquivo: str) -> str:
+    def url_visualizar(self, chave: str, nome_arquivo: str, expira: int | None = None) -> str:
         # Abrir no navegador: "inline" e PDF fixados na assinatura. O nome vai
         # junto para o caso de a pessoa salvar a partir do visualizador.
         disposicao = f"inline; filename*=UTF-8''{quote(nome_arquivo)}"
@@ -320,7 +320,7 @@ class ArmazenamentoS3:
                 "ResponseContentType": "application/pdf",
                 "ResponseContentDisposition": disposicao,
             },
-            ExpiresIn=settings.url_expira_segundos,
+            ExpiresIn=expira or settings.url_expira_segundos,
         )
 
     def url_anexo(self, chave: str, nome_arquivo: str, tipo: str) -> str:

@@ -168,6 +168,8 @@ class ObraAtualizar(BaseModel):
     responsavel_id: int | None = None
     # "" limpa (volta ao petróleo); None (ausente) deixa como está.
     cor: str | None = Field(default=None, pattern=r"^(#[0-9a-fA-F]{6})?$")
+    # "-25.5012, -49.2908", como o Google Maps copia; "" limpa.
+    localizacao: str | None = Field(default=None, max_length=80)
 
 
 class ObraOut(Modelo):
@@ -181,6 +183,9 @@ class ObraOut(Modelo):
     responsavel: UsuarioOut | None = None
     logo_url: str | None = None
     cor: str | None = None
+    # Onde fica a obra: o acesso pelo QR Code a mais de 2 km avisa (16/12/2026).
+    latitude: float | None = None
+    longitude: float | None = None
 
 
 class ObraComPapel(ObraOut):

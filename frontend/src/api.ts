@@ -155,6 +155,9 @@ export interface Obra {
   cor: string | null;
   papel: PapelObra | null;
   permissoes: string[];
+  /** Onde fica a obra: acesso pelo QR Code a mais de 2 km avisa (16/12/2026). */
+  latitude?: number | null;
+  longitude?: number | null;
 }
 
 export interface Catalogo {
@@ -226,7 +229,8 @@ export interface Notificacao {
     | "revisao_enviada"
     | "revisao_liberada"
     | "revisao_reprovada"
-    | "solicitacao_acesso";
+    | "solicitacao_acesso"
+    | "acesso_qr_distante";
   titulo: string;
   texto: string;
   criada_em: string;

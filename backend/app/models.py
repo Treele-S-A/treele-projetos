@@ -118,6 +118,11 @@ class Obra(Base):
     # cabeçalho da obra. Vazia, a tela usa o petróleo da treèle.
     cor: Mapped[str | None] = mapped_column(String(7), nullable=True)
 
+    # Onde fica a obra (TREELE, 16/12/2026): o acesso pelo QR Code a mais de
+    # 2 km daqui avisa os coordenadores. Vazio, não há aviso.
+    latitude: Mapped[float | None] = mapped_column(Float, nullable=True)
+    longitude: Mapped[float | None] = mapped_column(Float, nullable=True)
+
     criado_em: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=agora)
 
     responsavel: Mapped["Usuario | None"] = relationship()
@@ -1029,3 +1034,49 @@ class AtaMudancaRevisao(Base):
 
     ata: Mapped["AtaMudanca | None"] = relationship(back_populates="revisoes")
     enviada_por: Mapped["Usuario | None"] = relationship()
+
+
+class QrDocumento(Base):
+    """QR Code de um projeto, para colar na parede da obra (TREELE, 16/12/2026).
+
+    O código guarda um link fixo do documento, que abre sem login a revisão
+    liberada para obra vigente: quando sai revisão nova, a folha colada já
+    leva a ela. Cancelado, o link para de abrir; o coordenador gera outro.
+    Um documento tem no máximo um QR valendo."""
+
+    __tablename__ = "qr_documentos"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    documento_id: Mapped[int] = mapped_column(ForeignKey("documentos.id", ondelete="CASCADE"), index=True)
+    token: Mapped[str] = mapped_column(String(64), unique=True, index=True)
+    criado_em: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=agora)
+    criado_por_id: Mapped[int | None] = mapped_column(ForeignKey("usuarios.id", ondelete="SET NULL"), nullable=True)
+    cancelado_em: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    cancelado_por_id: Mapped[int | None] = mapped_column(ForeignKey("usuarios.id", ondelete="SET NULL"), nullable=True)
+
+    documento: Mapped["Documento"] = relationship()
+
+
+class AcessoQr(Base):
+    """Cada abertura de projeto pelo QR Code, com a localização do celular
+    (obrigatória para abrir). Guardado por 12 meses."""
+
+    __tablename__ = "acessos_qr"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    qr_id: Mapped[int] = mapped_column(ForeignKey("qr_documentos.id", ondelete="CASCADE"), index=True)
+    obra_id: Mapped[int] = mapped_column(ForeignKey("obras.id", ondelete="CASCADE"), index=True)
+    documento_id: Mapped[int] = mapped_column(ForeignKey("documentos.id", ondelete="CASCADE"), index=True)
+    revisao_id: Mapped[int | None] = mapped_column(ForeignKey("revisoes.id", ondelete="SET NULL"), nullable=True)
+    criado_em: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=agora, index=True)
+    latitude: Mapped[float] = mapped_column(Float)
+    longitude: Mapped[float] = mapped_column(Float)
+    # Raio de incerteza informado pelo celular, em metros.
+    precisao: Mapped[float | None] = mapped_column(Float, nullable=True)
+    # Distância até a obra, em metros (vazia se a obra não tem localização).
+    distancia: Mapped[float | None] = mapped_column(Float, nullable=True)
+    # "dentro", "fora", "imprecisa" ou "sem_obra" (obra sem localização).
+    situacao: Mapped[str] = mapped_column(String(12))
+    dispositivo: Mapped[str | None] = mapped_column(String(80), nullable=True)
+
+    revisao: Mapped["Revisao | None"] = relationship()
