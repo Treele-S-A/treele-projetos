@@ -28,10 +28,25 @@ gerador de PDF).
    registra a localização e o horário deste acesso".
 2. "Ver o projeto" pede a localização. **Sem permitir, não abre**: a tela
    explica como liberar no iPhone e no Android.
-3. O projeto aparece desenhado no próprio site (pdf.js, build "legacy", que roda
-   em celular antigo), com zoom de 100% a 400%, a etiqueta "Revisão R03 ·
-   vigente, liberada em …" e a marca d'água em cada página: "Uso exclusivo da
-   obra SER · Treèle · data hora · acesso nº N".
+3. O projeto ocupa a tela inteira, desenhado no próprio site (pdf.js, build
+   "legacy", que roda em celular antigo). Na barra de cima ficam o código e
+   "R03 · vigente"; o "i" mostra obra, título, disciplina, data de liberação e
+   o texto do acesso. Cada página leva a marca d'água "Uso exclusivo da obra
+   SER · Treèle · data hora · acesso nº N".
+4. Amplia com **pinça**, arrasta com um dedo (com embalo) e o **toque duplo**
+   aproxima três vezes no ponto tocado (outro toque duplo volta). "Ajustar à
+   tela" aparece quando está ampliado. A prancha abre inteira na tela; com o
+   celular deitado ela cabe de altura, e girar sem estar ampliado reencaixa.
+   No computador: roda do mouse rola, Ctrl + roda (ou pinça do touchpad)
+   amplia, e há botões + e −. No Android há botão de tela cheia (o iPhone não
+   deixa site esconder a barra do Safari).
+
+Como fica nítido: durante o gesto a página só muda de escala (rápido, mas
+borrado); quando o dedo para, o trecho que está na tela, com uma folga em
+volta, é redesenhado na resolução da ampliação (até 8 milhões de pixels). A
+ampliação vai até uns 2,5 px de tela por ponto do PDF (no mínimo 6×), o que
+deixa ler texto de 2 mm de uma prancha A0. Páginas longe da tela só são
+desenhadas quando chegam perto, para não estourar a memória do celular.
 
 Não há botão de baixar nem de imprimir, o toque longo e o menu do botão direito
 não salvam a imagem, e o endereço do PDF que o servidor entrega vale 5 minutos.

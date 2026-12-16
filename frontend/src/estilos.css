@@ -3625,10 +3625,31 @@ table.tabela {
 .leitor-qr-cartao li + li { margin-top: 6px; }
 .leitor-qr-botao { width: 100%; margin-top: 8px; padding: 14px; border: 0; border-radius: 12px; background: var(--petroleo); color: #fff; font: inherit; font-weight: 700; font-size: 16px; }
 .leitor-qr-espera { margin: 24px 14px; text-align: center; color: #5b6b70; }
-.leitor-qr-zoom { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: center; gap: 14px; padding: 8px; background: rgba(238, 242, 243, 0.95); }
-.leitor-qr-zoom button { width: 44px; height: 44px; border: 1px solid #c9d1d4; border-radius: 50%; background: #fff; font-size: 22px; line-height: 1; color: var(--petroleo); }
-.leitor-qr-zoom button:disabled { opacity: 0.4; }
-.leitor-qr-zoom span { min-width: 52px; text-align: center; font-weight: 600; }
-.leitor-qr-paginas { overflow: auto; padding: 0 0 8px; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
-.leitor-qr-pagina { display: block; margin: 0 auto 10px; background: #fff; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15); pointer-events: none; }
-.leitor-qr-rodape { margin: 4px 14px 0; font-size: 11.5px; color: #5b6b70; text-align: center; }
+/* Projeto aberto: tela inteira, pinça para ampliar (16/12/2026). */
+.leitor-tela { position: fixed; inset: 0; z-index: 10; display: flex; flex-direction: column; background: #2f3a3e; color: #fff; font-family: var(--fonte-ui); overscroll-behavior: none; touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.leitor-tela-barra { flex: none; display: flex; align-items: center; gap: 8px; min-height: 46px; padding: max(5px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right)) 5px max(10px, env(safe-area-inset-left)); background: var(--petroleo); }
+.leitor-tela-barra img { width: 26px; height: 26px; flex: none; }
+.leitor-tela-id { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.15; }
+.leitor-tela-id strong { font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.leitor-tela-id small { font-size: 11.5px; opacity: 0.8; }
+.leitor-tela-pag { flex: none; padding: 3px 9px; border-radius: 999px; background: rgba(255, 255, 255, 0.14); font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.leitor-tela-barra button { flex: none; width: 36px; height: 36px; border: 0; border-radius: 50%; background: rgba(255, 255, 255, 0.14); color: #fff; font: 700 16px/1 var(--fonte-ui); }
+.leitor-tela-corpo { position: relative; flex: 1; min-height: 0; }
+.leitor-tela-caixa { position: absolute; inset: 0; overflow: hidden; touch-action: none; cursor: grab; }
+.leitor-tela-caixa:active { cursor: grabbing; }
+.leitor-tela-conteudo { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform; }
+.leitor-tela-folha { position: absolute; left: 0; overflow: hidden; background: #fff; }
+.leitor-tela-folha canvas { position: absolute; pointer-events: none; }
+.leitor-tela-base { left: 0; top: 0; width: 100%; height: 100%; }
+.leitor-tela-detalhe { display: none; }
+.leitor-tela-aviso { margin: 40px 20px; text-align: center; color: rgba(255, 255, 255, 0.8); }
+.leitor-tela-acoes { position: absolute; right: max(12px, env(safe-area-inset-right)); bottom: max(14px, env(safe-area-inset-bottom)); display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+.leitor-tela-acoes button { min-width: 46px; height: 46px; padding: 0 14px; border: 0; border-radius: 999px; background: rgba(0, 48, 63, 0.9); color: #fff; font: 600 14px var(--fonte-ui); box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35); }
+.leitor-tela-acoes .so-mouse { display: none; font-size: 22px; padding: 0; }
+@media (pointer: fine) { .leitor-tela-acoes .so-mouse { display: block; } }
+.leitor-tela-dica { position: absolute; left: 50%; bottom: max(18px, env(safe-area-inset-bottom)); transform: translateX(-50%); width: max-content; max-width: calc(100% - 90px); margin: 0; padding: 8px 14px; border-radius: 14px; background: rgba(0, 0, 0, 0.75); font-size: 13px; text-align: center; pointer-events: none; animation: leitor-dica 5s forwards; }
+@keyframes leitor-dica { 0%, 80% { opacity: 1; } 100% { opacity: 0; } }
+.leitor-tela-info { position: absolute; top: 8px; left: 8px; right: 8px; max-height: calc(100% - 16px); overflow: auto; touch-action: pan-y; display: flex; flex-direction: column; gap: 2px; padding: 16px; border-radius: 14px; background: #fff; color: #1d2b30; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4); -webkit-user-select: text; user-select: text; }
+.leitor-tela-info strong { font-size: 17px; word-break: break-all; }
+.leitor-tela-info small { color: #5b6b70; }
+.leitor-tela-info p { margin: 10px 0 0; font-size: 12.5px; color: #5b6b70; }
